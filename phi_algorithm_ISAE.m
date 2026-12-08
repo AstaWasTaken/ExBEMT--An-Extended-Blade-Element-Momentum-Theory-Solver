@@ -69,12 +69,12 @@ while abs(phi_1-phi_2) > 1.0e-6
 
         CL_2D = settings.CL_NF_Interp{i}(b_alpha, reynolds_number_clamped);
         CD_2D = settings.CD_NF_Interp{i}(b_alpha, reynolds_number_clamped);
-        CD_0 = settings.CL_NF_Interp{i}(0, reynolds_number_clamped);
+        CD_0 = settings.CD_NF_Interp{i}(0, reynolds_number_clamped);
     else
         % For XFOIL, use the fitted curves from the loaded .xlsx data.
         CL_2D = CL_P{i}(b_alpha);
         CD_2D = CD_P{i}(b_alpha_y);
-        CD_0 = CD_P{i}(alpha_0);
+        CD_0 = CD_P{i}(0);
     end
 
     %% STEP 2: APPLY 3D ROTATIONAL CORRECTIONS (Du & Selig Model)
